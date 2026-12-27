@@ -14,3 +14,17 @@
 - Aprovar ou rejeitar grava a decisão no IndexedDB do navegador. Recarregar preserva a decisão. Não há sincronização das decisões entre dispositivos.
 - As imagens e seus arquivos no GitHub são públicos. O catálogo público não lê a lista pendente. Para publicar os aprovados, exporte o catálogo aprovado e atualize catalog.json.
 - As caixas abertas das variações usam tampa removível, sem fechaduras ou ferragens.
+
+## Reaproveitar produtos
+
+- Em Produtos, clique em Duplicar para abrir uma cópia editável com nome, preço, categoria, descrição, origem e fotos. O original permanece intacto.
+- Escolha Caixas ou Kits e edite os dados. Selecionar novas fotos substitui todas as fotos reaproveitadas.
+- Enviar cópia para aprovação salva um novo produto pendente neste navegador. Cancelar cópia descarta o cadastro.
+- Salve ou corrija as alterações da tabela antes de duplicar. A publicação continua pelo catálogo exportado.
+- Testes: `node tests/admin.test.cjs` e `node tests/admin-duplicate.browser.cjs` (Chrome instalado; use CHROME_PATH para outro caminho). O teste de navegador usa credenciais, banco e perfil temporários, sem acessar produção.
+
+## Categorias e filtros
+
+- Caixas e Kits são as duas categorias do cadastro, do catálogo e da fila de aprovações. Chaveiros e quadros foram agrupados em Kits.
+- O catálogo usa os botões Todos, Caixas e Kits; a contagem acompanha a seleção.
+- Na aba Aprovações, combine o status Pendente/Rejeitado com a categoria. As 30 simulações continuam pendentes até a decisão do administrador.

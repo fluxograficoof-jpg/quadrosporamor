@@ -28,6 +28,11 @@ let browser, socket, server;
   await handler({ method: 'GET', headers: { cookie: login.headers['Set-Cookie'].split(';')[0] } }, page);
   assert.equal(page.statusCode, 200);
   server = http.createServer((req, res) => {
+    if (req.url === '/' || req.url === '/catalog.json') {
+      const isCatalog = req.url === '/catalog.json';
+      res.setHeader('Content-Type', isCatalog ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');
+      return res.end(fs.readFileSync(path.join(root, isCatalog ? 'catalog.json' : 'index.html')));
+    }
     if (req.url.startsWith('/api/admin?')) {
       req.headers.cookie = login.headers['Set-Cookie'].split(';')[0];
       return handler(req, res);
@@ -36,12 +41,12 @@ let browser, socket, server;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(page.html);
     }
-    if (!/^\/images\/(?:variacoes\/)?[\w.-]+\.webp$/.test(req.url)) {
+    if (!/^\/images\/(?:variacoes\/|reais\/)?[\w.-]+\.(?:webp|jpg)$/.test(req.url)) {
       res.writeHead(404); return res.end();
     }
     const file = path.join(root, req.url);
     if (!fs.existsSync(file)) { res.writeHead(404); return res.end(); }
-    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('Content-Type', file.endsWith('.jpg')?'image/jpeg':'image/webp');
     res.end(fs.readFileSync(file));
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -90,16 +95,39 @@ let browser, socket, server;
     throw Error('Timed out: ' + expression);
   };
   await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+  await waitFor('document.querySelectorAll(".product-card").length===9');
+  assert.deepEqual(await evaluate('[...document.querySelectorAll("#catalog-filter button")].map(b=>b.textContent)'), ['Todos','Caixas','Kits']);
+  await evaluate('document.querySelectorAll("#catalog-filter button")[1].click()');
+  assert.equal(await evaluate('document.querySelectorAll(".product-card").length'), 5);
+  assert.equal(await evaluate('document.getElementById("catalog-count").textContent'), '5 produtos');
+  await evaluate('document.querySelectorAll("#catalog-filter button")[2].click()');
+  assert.equal(await evaluate('document.querySelectorAll(".product-card").length'), 4);
+  await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'), true);
+  await waitFor('document.querySelector(".product-card>img").naturalWidth>0');
+  const catalogShot = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(profile,'catalog-mobile.png'),Buffer.from(catalogShot.data,'base64'));
+  await send('Emulation.setDeviceMetricsOverride', { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/admin` });
   await waitFor('typeof db!=="undefined" && db && pendingGeneratedModels.length===30');
-  assert.equal(await evaluate('approvedModels().length'),8);
+  assert.equal(await evaluate('approvedModels().length'),9);
+  await evaluate('document.getElementById("admin-filter").value="Kit";renderAdmin()');
+  assert.equal(await evaluate('document.querySelectorAll("#admin-grid tr").length'),4);
+  await evaluate('document.getElementById("admin-filter").value="Caixa";renderAdmin()');
+  assert.equal(await evaluate('document.querySelectorAll("#admin-grid tr").length'),5);
   await evaluate('setAdminTab("review")');
   assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),30);
+  await evaluate('document.getElementById("review-category").value="Kit";renderReview()');
+  assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),10);
+  await evaluate('document.getElementById("review-category").value="Caixa";renderReview()');
+  assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),20);
+  await evaluate('document.getElementById("review-category").value="";renderReview()');
   assert.equal(await evaluate('document.querySelectorAll(".review-card .review-label")[0].textContent.includes("simula")'),true);
   const screenshot = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(profile,'pending-desktop.png'),Buffer.from(screenshot.data,'base64'));
   await evaluate('await changeApproval(models.find(m=>m.id==="variation-01"),"approved")');
-  assert.equal(await evaluate('approvedModels().length'),9);
+  assert.equal(await evaluate('approvedModels().length'),10);
   assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),29);
   await evaluate('await changeApproval(models.find(m=>m.id==="variation-02"),"rejected")');
   assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),28);
@@ -107,13 +135,13 @@ let browser, socket, server;
   await waitFor('typeof db!=="undefined" && db && pendingGeneratedModels.length===30');
   assert.equal(await evaluate('approvalOf(models.find(m=>m.id==="variation-01"))'), 'approved');
   assert.equal(await evaluate('approvalOf(models.find(m=>m.id==="variation-02"))'), 'rejected');
-  assert.equal(await evaluate('approvedModels().length'),9);
+  assert.equal(await evaluate('approvedModels().length'),10);
   await evaluate('setAdminTab("review")');
   assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),28);
   await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   const mobile = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(profile,'pending-mobile.png'),Buffer.from(mobile.data,'base64'));
-  console.log('PASS: all 30 pending, excluded from approved catalog, approve/reject actions and decisions persisted after reload.');
+  console.log('PASS: public filters (5 boxes / 4 kits), admin filters, 30 pending (20 boxes / 10 kits), approval/rejection and persistence.');
   console.log('Screenshots: '+profile);
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => {
   if (socket) socket.close();
