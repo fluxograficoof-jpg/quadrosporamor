@@ -123,7 +123,7 @@ let browser, socket, server;
   await evaluate('document.getElementById("review-category").value="Caixa";renderReview()');
   assert.equal(await evaluate('document.querySelectorAll(".review-card").length'),20);
   await evaluate('document.getElementById("review-category").value="";renderReview()');
-  assert.equal(await evaluate('document.querySelectorAll(".review-card .review-label")[0].textContent.includes("simula")'),true);
+  assert.equal(await evaluate('document.querySelectorAll(".review-card .review-label")[0].textContent==="Caixas"'),true);
   const screenshot = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(profile,'pending-desktop.png'),Buffer.from(screenshot.data,'base64'));
   await evaluate('await changeApproval(models.find(m=>m.id==="variation-01"),"approved")');
