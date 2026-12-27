@@ -1,0 +1,79 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const handler = require('../api/admin.js');
+
+// Test credentials only; production secrets are never used here.
+process.env.ADMIN_USER = 'test-admin';
+process.env.ADMIN_PASSWORD = 'test-password';
+process.env.SESSION_SECRET = 'test-only-session-secret-at-least-32-characters';
+
+async function request(method, { body, headers = {} } = {}) {
+  const req = {
+    method, body,
+    headers: {
+      host: 'shop.example',
+      'content-type': 'application/x-www-form-urlencoded',
+      ...headers,
+    },
+  };
+  const res = {
+    headers: {},
+    setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+    end(html) { this.html = html; },
+  };
+  await handler(req, res);
+  return res;
+}
+
+const loginBody = new URLSearchParams({
+  action: 'login', user: 'test-admin', password: 'test-password',
+}).toString();
+
+test('login pages preserve the origin for same-origin form submissions', async () => {
+  const page = await request('GET');
+  assert.equal(page.statusCode, 200);
+  // no-referrer makes HTML form POSTs send Origin: null in browsers.
+  assert.equal(page.headers['referrer-policy'], 'same-origin');
+  assert.match(page.html, /method="post" action="\/admin"/);
+  assert.equal(page.headers['cache-control'], 'private, no-store, max-age=0');
+});
+
+test('same-origin login creates a session that opens the admin panel', async () => {
+  const login = await request('POST', {
+    body: loginBody,
+    headers: { origin: 'https://shop.example', 'sec-fetch-site': 'same-origin' },
+  });
+  assert.equal(login.statusCode, 303);
+  assert.equal(login.headers.location, '/admin');
+  assert.match(login.headers['set-cookie'], /HttpOnly; Secure; SameSite=Strict/);
+  const panel = await request('GET', {
+    headers: { cookie: login.headers['set-cookie'].split(';')[0] },
+  });
+  assert.equal(panel.statusCode, 200);
+  assert.match(panel.html, /id="admin-view"/);
+});
+
+test('invalid origins remain blocked even with valid credentials', async () => {
+  for (const headers of [
+    {},
+    { origin: 'null' },
+    { origin: 'https://other.example' },
+    { origin: 'http://shop.example' },
+    { origin: 'https://shop.example', 'sec-fetch-site': 'cross-site' },
+  ]) {
+    const response = await request('POST', { body: loginBody, headers });
+    assert.equal(response.statusCode, 403);
+    assert.equal(response.headers['set-cookie'], undefined);
+    assert.equal(response.headers['referrer-policy'], 'same-origin');
+  }
+});
+
+test('incorrect passwords remain rejected for same-origin requests', async () => {
+  const response = await request('POST', {
+    body: 'action=login&user=test-admin&password=incorrect',
+    headers: { origin: 'https://shop.example' },
+  });
+  assert.equal(response.statusCode, 401);
+  assert.equal(response.headers['set-cookie'], undefined);
+});
