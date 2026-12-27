@@ -6,3 +6,5 @@ fs.cpSync('images','public/images',{recursive:true});
 if(fs.existsSync('catalog.json'))fs.copyFileSync('catalog.json','public/catalog.json');
 
 fs.copyFileSync('home-admin.js','public/home-admin.js');
+
+fs.copyFileSync('catalog-defaults.js','public/catalog-defaults.js');

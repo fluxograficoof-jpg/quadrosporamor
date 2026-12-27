@@ -29,6 +29,7 @@ let browser, socket, server;
   await handler({ method: 'GET', headers: { cookie: login.headers['Set-Cookie'].split(';')[0] } }, page);
   assert.equal(page.statusCode, 200);
   server = http.createServer((req, res) => {
+    if(req.url==='/catalog-defaults.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync(path.join(root,'catalog-defaults.js')))}
     if (req.url === '/' || req.url === '/catalog.json' || req.url === '/api/catalog') {
       const isCatalog = req.url !== '/';
       res.setHeader('Content-Type', isCatalog ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');

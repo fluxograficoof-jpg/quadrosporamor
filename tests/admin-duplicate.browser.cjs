@@ -29,6 +29,7 @@ let browser, socket, server;
   await handler({ method: 'GET', headers: { cookie: login.headers['Set-Cookie'].split(';')[0] } }, page);
   assert.equal(page.statusCode, 200);
   server = http.createServer((req, res) => {
+    if(req.url==='/catalog-defaults.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync(path.join(root,'catalog-defaults.js')))}
     if (req.url.startsWith('/api/admin?')) {
       req.headers.cookie = login.headers['Set-Cookie'].split(';')[0];
       return handler(req, res);

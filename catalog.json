@@ -18,7 +18,7 @@
     "photos": [
       "images/reais/real-02.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Personalização com nomes, corações e frase na tampa.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -30,7 +30,7 @@
     "photos": [
       "images/reais/real-03.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Caixa com fotografias na parte interna da tampa e mensagem na lateral.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -42,7 +42,7 @@
     "photos": [
       "images/reais/real-04.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Detalhe da caixa com mensagem personalizada na lateral.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -54,7 +54,7 @@
     "photos": [
       "images/reais/real-05.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Conjunto de caixas verdes com laço branco e personalização na tampa. Consulte quantidades e valores.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -67,7 +67,7 @@
       "images/reais/real-06.jpg",
       "images/reais/real-07.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Chaveiros de MDF com mensagens, iniciais e tassel branco. Consulte quantidades e valores.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -97,7 +97,7 @@
       "images/reais/real-09.jpg",
       "images/reais/real-10.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Quadros com mensagens de acolhimento e cuidado, apresentados em três modelos. Consulte a composição do kit e os valores.",
     "kind": "real",
     "approvalStatus": "approved"
@@ -109,7 +109,7 @@
     "photos": [
       "images/reais/real-11.jpg"
     ],
-    "price": null,
+    "price": 35,
     "desc": "Conjunto de três quadros em tons terrosos com folhagens e mensagem. Consulte medidas e valores.",
     "kind": "real",
     "approvalStatus": "approved"

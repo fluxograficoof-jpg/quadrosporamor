@@ -45,6 +45,7 @@ let browser, socket, server;
    return nativeFetch(url,options);
   };
   server = http.createServer((req,res)=>{
+   if(req.url==='/catalog-defaults.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync(path.join(root,'catalog-defaults.js')))}
    if(req.url==='/test-login'){loggedIn=true;return res.end()}
    if(req.url==='/test-logout'){loggedIn=false;return res.end()}
    if(req.url==='/api/catalog')return publicHandler(req,res);

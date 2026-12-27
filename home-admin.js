@@ -43,7 +43,8 @@ function renderHomePending(){
   const title=document.createElement('h3');title.textContent=m.name;
   const category=document.createElement('p');category.className='muted';category.textContent=categoryOf(m)==='Kit'?'Kits':'Caixas';
   const approve=button('Aprovar','btn full',()=>saveHomeProduct('approve',m));approve.disabled=homeBusy||!catalogWritable;
-  info.append(title,category,approve);card.append(img,info);target.append(card);
+  const price=document.createElement('strong');price.textContent=money(m.price);
+  info.append(title,category,price,approve);card.append(img,info);target.append(card);
  }
 }
 async function persistHomeApproval(m){
@@ -80,6 +81,7 @@ async function initializeHomeAdmin(){
   const session=await response.json();if(session.authenticated!==true)return;
   adminSession=true;catalogWritable=session.canWrite===true;
   homeDB=await openHomeDB().catch(()=>null);
+  await applyPlaceholderPrices(homeDB);
   await loadHomePending();updateHomeAdmin();route();
  }catch{if(adminSession){updateHomeAdmin();$('home-action-status').hidden=false;$('home-action-status').textContent='Não foi possível carregar os produtos pendentes.'}}
 }
