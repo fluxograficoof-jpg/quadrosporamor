@@ -47,6 +47,53 @@ body{background:#fff;font:15px/1.5 'Segoe UI',Arial,sans-serif}header{background
 @media(max-width:980px){.editor{grid-template-columns:1fr;gap:18px}.config{order:2}.gallery{order:1}}
 @media(max-width:580px){.choices{grid-template-columns:1fr}.config .intro h1{font-size:18px}}
 
+
+/* V12: paleta creme e terracota — referência visual do catálogo. */
+:root {
+  --paper: #fffaf6;
+  --bg: #faf3ed;
+  --ink: #49312f;
+  --muted: #77625c;
+  --accent: #a95649;
+  --deep: #864238;
+  --border: #e6d5cc;
+  --rose: #f4e3dc;
+  --white: #fffdf9;
+}
+body { background: var(--bg); }
+header { background: var(--paper); }
+.brand { color: var(--ink); }
+.nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.count { background: var(--accent); }
+.btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { background: var(--deep); border-color: var(--deep); }
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn.secondary:hover { background: var(--rose); border-color: var(--accent); color: var(--deep); }
+.btn.whatsapp-btn, .whatsapp-btn { background: #216b48; border-color: #216b48; color: #fff; }
+.btn.whatsapp-btn:hover, .whatsapp-btn:hover { background: #185337; border-color: #185337; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.product-card { background: var(--paper); border-color: var(--border); border-radius: 12px; box-shadow: 0 4px 12px rgba(89, 49, 40, .09); display: flex; flex-direction: column; }
+.product-card > img, .photo { background: #f1e9e1; }
+.product-info { flex: 1; grid-template-rows: auto 1fr auto; }
+.product-info h3 { font: 18px/1.3 Georgia, serif; color: var(--ink); }
+.product-info strong, .purchase .price strong { color: var(--accent); }
+.product-info .btn { align-self: end; border-radius: 8px; }
+.catalog-filter select, .choice, #editor-text, .compact-file { background: var(--white); border-color: var(--border); }
+.catalog-filter select { background: var(--rose); }
+.choice.active { background: var(--rose); border-color: var(--accent); color: var(--deep); }
+.choice:hover { border-color: var(--accent); }
+.arrow { background: var(--paper); }
+dialog, .empty, .admin-wrap .card, .admin-create, .admin-create .card { background: var(--paper); }
+.admin-toolbar input, .admin-toolbar select, .manage-table input:not([type=checkbox]), .bulk-bar input { background: var(--white); border-color: var(--border); }
+.bulk-bar, .manage-table th, .admin-wrap .file { background: var(--rose); }
+.manage-table th { color: var(--ink); }
+.manage-scroll, .manage-table th, .manage-table td, .bulk-bar, .admin-create { border-color: var(--border); }
+.manage-table tr.changed { background: #fff4e9; }
+@media(max-width:700px) {
+  .product-info h3 { font-size: 15px; }
+  .product-card { border-radius: 10px; }
+}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 13-13-5-5L3 14l-1 7z"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M9 21h.01M19 21h.01" stroke-width="2"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></symbol><symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.2-2.5H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7 11h.01M9 7h.01M14 7h.01M17 10h.01" stroke-width="3"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M4 20 20 4M13 4h7v7M4 13v7h7"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11h-1M12 20V10m-4 4 4-4 4 4"/></symbol></svg>
