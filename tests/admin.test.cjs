@@ -45,7 +45,7 @@ test('same-origin login creates a session that opens the admin panel', async () 
     headers: { origin: 'https://shop.example', 'sec-fetch-site': 'same-origin' },
   });
   assert.equal(login.statusCode, 303);
-  assert.equal(login.headers.location, '/admin');
+  assert.equal(login.headers.location, '/');
   assert.match(login.headers['set-cookie'], /HttpOnly; Secure; SameSite=Strict/);
   const panel = await request('GET', {
     headers: { cookie: login.headers['set-cookie'].split(';')[0] },
@@ -76,6 +76,18 @@ test('incorrect passwords remain rejected for same-origin requests', async () =>
   });
   assert.equal(response.statusCode, 401);
   assert.equal(response.headers['set-cookie'], undefined);
+});
+
+test('catalog mutations require a session and same-origin requests', async () => {
+ const url='/api/admin?catalog=1';
+ const body=JSON.stringify({action:'remove',id:'real-01'});
+ const base={origin:'https://shop.example','content-type':'application/json'};
+ assert.equal((await request('POST',{url,body,headers:base})).statusCode,401);
+ const login=await request('POST',{body:loginBody,headers:{origin:'https://shop.example'}});
+ const cookie=login.headers['set-cookie'].split(';')[0];
+ assert.equal((await request('POST',{url,body,headers:{...base,cookie,origin:'https://other.example'}})).statusCode,403);
+ delete process.env.CATALOG_GITHUB_TOKEN;
+ assert.equal((await request('POST',{url,body,headers:{...base,cookie}})).statusCode,503);
 });
 
 test('pending simulations and their images require a session', async () => {

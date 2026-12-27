@@ -1,4 +1,5 @@
 'use strict';
+delete process.env.CATALOG_GITHUB_TOKEN;
 // Browser integration test using temporary credentials, database and Chrome profile.
 // No production secrets or production requests are used.
 const assert = require('node:assert/strict');

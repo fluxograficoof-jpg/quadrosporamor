@@ -1,4 +1,5 @@
 'use strict';
+delete process.env.CATALOG_GITHUB_TOKEN;
 // Browser integration test using temporary credentials, database and Chrome profile.
 // No production secrets or production requests are used.
 const assert = require('node:assert/strict');
@@ -28,11 +29,12 @@ let browser, socket, server;
   await handler({ method: 'GET', headers: { cookie: login.headers['Set-Cookie'].split(';')[0] } }, page);
   assert.equal(page.statusCode, 200);
   server = http.createServer((req, res) => {
-    if (req.url === '/' || req.url === '/catalog.json') {
-      const isCatalog = req.url === '/catalog.json';
+    if (req.url === '/' || req.url === '/catalog.json' || req.url === '/api/catalog') {
+      const isCatalog = req.url !== '/';
       res.setHeader('Content-Type', isCatalog ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');
       return res.end(fs.readFileSync(path.join(root, isCatalog ? 'catalog.json' : 'index.html')));
     }
+    if(req.url==='/home-admin.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync(path.join(root,'home-admin.js')))}
     if (req.url.startsWith('/api/admin?')) {
       req.headers.cookie = login.headers['Set-Cookie'].split(';')[0];
       return handler(req, res);

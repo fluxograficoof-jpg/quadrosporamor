@@ -28,3 +28,12 @@
 - Caixas e Kits são as duas categorias do cadastro, do catálogo e da fila de aprovações. Chaveiros e quadros foram agrupados em Kits.
 - O catálogo usa os botões Todos, Caixas e Kits; a contagem acompanha a seleção.
 - Na aba Aprovações, combine o status Pendente/Rejeitado com a categoria. As 30 simulações continuam pendentes até a decisão do administrador.
+
+## Ações na página inicial
+
+- A sessão do admin libera Catálogo pendente e Remover do catálogo na página inicial. Visitantes não acessam a fila nem as ações. Após o login, a navegação retorna à página inicial.
+- Configure CATALOG_GITHUB_TOKEN na Vercel, Production: token fine-grained restrito a fluxograficoof-jpg/quadrosporamor, Contents: Read and write. Redeploy após configurar. Não use prefixo público nesta variável.
+- Aprovar e remover gravam catalog.json pelo servidor, com sessão validada, checagem de origem e controle de concorrência pelo SHA. A alteração vale para todos os visitantes. O navegador não recebe o token. Cada alteração gera um commit e pode disparar o deploy conectado.
+- Sem essa credencial, o catálogo permanece legível e os novos botões de gravação ficam desabilitados.
+- A fila inicial também inclui os produtos pendentes do IndexedDB deste navegador. Aprovar uma cópia com fotos locais envia as imagens para catalog.json; o limite total da solicitação é 3 MB.
+- Testes: node tests/home-admin.browser.cjs e node tests/catalog-store.test.cjs usam armazenamento remoto simulado, sem alterar o GitHub de produção.
