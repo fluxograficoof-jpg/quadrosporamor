@@ -31,3 +31,12 @@ test('catalog updates preserve concurrent edits and fail without credentials',as
   assert.equal(rows.length,initial.length);
  }finally{global.fetch=originalFetch;delete process.env.CATALOG_GITHUB_TOKEN}
 });
+
+test('catalogs with embedded photographs can be read through the blob endpoint',async()=>{
+ const originalFetch=global.fetch;
+ process.env.CATALOG_GITHUB_TOKEN='test-only-token';
+ const sha='a'.repeat(40);
+ global.fetch=async url=>new Response(JSON.stringify(String(url).includes('/git/blobs/')?
+  {content:Buffer.from(JSON.stringify(initial)).toString('base64')}:{sha,encoding:'none',content:''}),{status:200});
+ try{assert.deepEqual((await store.snapshot()).rows,initial)}finally{global.fetch=originalFetch;delete process.env.CATALOG_GITHUB_TOKEN}
+});
