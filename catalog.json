@@ -1,0 +1,117 @@
+[
+  {
+    "id": "real-02",
+    "name": "Caixa Presente com Laço",
+    "category": "Caixa",
+    "photos": [
+      "images/reais/real-01.jpg"
+    ],
+    "price": 35,
+    "desc": "Caixa personalizada com laço vermelho e embalagem transparente.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-casal",
+    "name": "Caixa com Nomes e Corações",
+    "category": "Caixa",
+    "photos": [
+      "images/reais/real-02.jpg"
+    ],
+    "price": null,
+    "desc": "Personalização com nomes, corações e frase na tampa.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-fotos",
+    "name": "Caixa com Fotos e Mensagem",
+    "category": "Caixa",
+    "photos": [
+      "images/reais/real-03.jpg"
+    ],
+    "price": null,
+    "desc": "Caixa com fotografias na parte interna da tampa e mensagem na lateral.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-frase",
+    "name": "Caixa com Frase Personalizada",
+    "category": "Caixa",
+    "photos": [
+      "images/reais/real-04.jpg"
+    ],
+    "price": null,
+    "desc": "Detalhe da caixa com mensagem personalizada na lateral.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-verdes",
+    "name": "Kit de Caixas com Laço Branco",
+    "category": "Kit",
+    "photos": [
+      "images/reais/real-05.jpg"
+    ],
+    "price": null,
+    "desc": "Conjunto de caixas verdes com laço branco e personalização na tampa. Consulte quantidades e valores.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-chaveiros",
+    "name": "Kit de Chaveiros Personalizados",
+    "category": "Kit",
+    "photos": [
+      "images/reais/real-06.jpg",
+      "images/reais/real-07.jpg"
+    ],
+    "price": null,
+    "desc": "Chaveiros de MDF com mensagens, iniciais e tassel branco. Consulte quantidades e valores.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-01",
+    "name": "Caixa Romântica com Nomes",
+    "category": "Caixa",
+    "photos": [
+      "images/reais/real-12.jpg",
+      "images/reais/real-14.jpg",
+      "images/reais/real-13.jpg",
+      "images/reais/real-15.jpg",
+      "images/reais/real-16.jpg"
+    ],
+    "price": 35,
+    "desc": "Caixa preta personalizada com nomes, corações e frase na lateral. Fotos reais em diferentes ângulos.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-consultorio",
+    "name": "Kit de Quadros para Consultório",
+    "category": "Kit",
+    "photos": [
+      "images/reais/real-08.jpg",
+      "images/reais/real-09.jpg",
+      "images/reais/real-10.jpg"
+    ],
+    "price": null,
+    "desc": "Quadros com mensagens de acolhimento e cuidado, apresentados em três modelos. Consulte a composição do kit e os valores.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  },
+  {
+    "id": "real-decorativos",
+    "name": "Kit de Quadros Decorativos",
+    "category": "Kit",
+    "photos": [
+      "images/reais/real-11.jpg"
+    ],
+    "price": null,
+    "desc": "Conjunto de três quadros em tons terrosos com folhagens e mensagem. Consulte medidas e valores.",
+    "kind": "real",
+    "approvalStatus": "approved"
+  }
+]
