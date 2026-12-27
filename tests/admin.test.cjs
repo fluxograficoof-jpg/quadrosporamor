@@ -1,16 +1,16 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const handler = require('../api/admin.js');
+const handler = require(process.env.ADMIN_HANDLER || '../api/admin.js');
 
 // Test credentials only; production secrets are never used here.
 process.env.ADMIN_USER = 'test-admin';
 process.env.ADMIN_PASSWORD = 'test-password';
 process.env.SESSION_SECRET = 'test-only-session-secret-at-least-32-characters';
 
-async function request(method, { body, headers = {} } = {}) {
+async function request(method, { body, headers = {}, url = '/admin' } = {}) {
   const req = {
-    method, body,
+    method, body, url,
     headers: {
       host: 'shop.example',
       'content-type': 'application/x-www-form-urlencoded',
@@ -76,4 +76,29 @@ test('incorrect passwords remain rejected for same-origin requests', async () =>
   });
   assert.equal(response.statusCode, 401);
   assert.equal(response.headers['set-cookie'], undefined);
+});
+
+test('pending simulations and their images require a session', async () => {
+  for (const url of ['/api/admin?pending=1', '/api/admin?asset=variation-01']) {
+    const response = await request('GET', { url });
+    assert.equal(response.statusCode, 401);
+    assert.equal(response.headers['content-type'], 'application/json; charset=utf-8');
+  }
+});
+
+test('authenticated pending list never includes approvals or internal prompts', async () => {
+  const login = await request('POST', { body: loginBody, headers: { origin: 'https://shop.example' } });
+  const headers = { cookie: login.headers['set-cookie'].split(';')[0] };
+  const response = await request('GET', { url: '/api/admin?pending=1', headers });
+  assert.equal(response.statusCode, 200);
+  const rows = JSON.parse(response.html);
+  assert.equal(rows.every(row => row.kind === 'mockup' && row.approvalStatus === 'pending' && !row.prompt), true);
+  assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
+  for (const id of ['../index', 'variation-999', 'variation-01/../../index']) {
+    assert.equal((await request('GET', { url: '/api/admin?asset=' + encodeURIComponent(id), headers })).statusCode, 404);
+  }
+  assert.equal(rows.length, 30);
+  assert.equal(rows.filter(row=>row.category==='Caixa').length, 20);
+  assert.equal(rows.filter(row=>row.category==='Kit').length, 10);
+  assert.equal(rows.every(row=>row.photos[0]==='images/variacoes/'+row.id+'.webp'), true);
 });

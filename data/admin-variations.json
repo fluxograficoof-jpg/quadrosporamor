@@ -1,0 +1,362 @@
+[
+  {
+    "id": "variation-01",
+    "name": "Caixa com nomes — rosa antigo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-01.webp"
+    ]
+  },
+  {
+    "id": "variation-02",
+    "name": "Caixa com nomes — azul petróleo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-02.webp"
+    ]
+  },
+  {
+    "id": "variation-03",
+    "name": "Caixa com nomes — verde sálvia",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-03.webp"
+    ]
+  },
+  {
+    "id": "variation-04",
+    "name": "Caixa com nomes — marfim",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: marfim. caixa aberta, tampa levantada e interior visível. Personalização: Sofia & Gabriel. Frase: Um amor para guardar.",
+    "photos": [
+      "images/variacoes/variation-04.webp"
+    ]
+  },
+  {
+    "id": "variation-05",
+    "name": "Caixa para casal — rosa antigo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-05.webp"
+    ]
+  },
+  {
+    "id": "variation-06",
+    "name": "Caixa para casal — azul petróleo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-06.webp"
+    ]
+  },
+  {
+    "id": "variation-07",
+    "name": "Caixa para casal — verde sálvia",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-07.webp"
+    ]
+  },
+  {
+    "id": "variation-08",
+    "name": "Caixa para casal — marfim",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: marfim. caixa aberta, tampa levantada e interior visível. Personalização: Sofia & Gabriel. Frase: Um amor para guardar.",
+    "photos": [
+      "images/variacoes/variation-08.webp"
+    ]
+  },
+  {
+    "id": "variation-09",
+    "name": "Caixa de memórias — rosa antigo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-09.webp"
+    ]
+  },
+  {
+    "id": "variation-10",
+    "name": "Caixa de memórias — azul petróleo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-10.webp"
+    ]
+  },
+  {
+    "id": "variation-11",
+    "name": "Caixa de memórias — verde sálvia",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-11.webp"
+    ]
+  },
+  {
+    "id": "variation-12",
+    "name": "Caixa de memórias — marfim",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: marfim. caixa aberta, tampa levantada e interior visível. Personalização: Sofia & Gabriel. Frase: Um amor para guardar.",
+    "photos": [
+      "images/variacoes/variation-12.webp"
+    ]
+  },
+  {
+    "id": "variation-13",
+    "name": "Caixa com mensagem — rosa antigo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-13.webp"
+    ]
+  },
+  {
+    "id": "variation-14",
+    "name": "Caixa com mensagem — azul petróleo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-14.webp"
+    ]
+  },
+  {
+    "id": "variation-15",
+    "name": "Caixa com mensagem — verde sálvia",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-15.webp"
+    ]
+  },
+  {
+    "id": "variation-16",
+    "name": "Caixa com mensagem — marfim",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: marfim. caixa aberta, tampa levantada e interior visível. Personalização: Sofia & Gabriel. Frase: Um amor para guardar.",
+    "photos": [
+      "images/variacoes/variation-16.webp"
+    ]
+  },
+  {
+    "id": "variation-17",
+    "name": "Caixa presente com laço — rosa antigo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-17.webp"
+    ]
+  },
+  {
+    "id": "variation-18",
+    "name": "Caixa presente com laço — azul petróleo",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-18.webp"
+    ]
+  },
+  {
+    "id": "variation-19",
+    "name": "Caixa presente com laço — verde sálvia",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-19.webp"
+    ]
+  },
+  {
+    "id": "variation-20",
+    "name": "Caixa presente com laço — marfim",
+    "category": "Caixa",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: marfim. caixa aberta, tampa levantada e interior visível. Personalização: Sofia & Gabriel. Frase: Um amor para guardar.",
+    "photos": [
+      "images/variacoes/variation-20.webp"
+    ]
+  },
+  {
+    "id": "variation-21",
+    "name": "Kit de caixas — rosa antigo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. caixa fechada com tampa. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-21.webp"
+    ]
+  },
+  {
+    "id": "variation-22",
+    "name": "Kit de caixas — azul petróleo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. caixa aberta, tampa levantada e interior visível. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-22.webp"
+    ]
+  },
+  {
+    "id": "variation-23",
+    "name": "Kit de caixas — verde sálvia",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. caixa fechada com tampa. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-23.webp"
+    ]
+  },
+  {
+    "id": "variation-24",
+    "name": "Kit de chaveiros — rosa antigo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. embalagem fechada com tampa transparente. Personalização: Ana & Lucas. Frase: Você é meu lugar favorito.",
+    "photos": [
+      "images/variacoes/variation-24.webp"
+    ]
+  },
+  {
+    "id": "variation-25",
+    "name": "Kit de chaveiros — azul petróleo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. embalagem aberta mostrando os chaveiros. Personalização: Laura & Pedro. Frase: Nossa história, nosso amor.",
+    "photos": [
+      "images/variacoes/variation-25.webp"
+    ]
+  },
+  {
+    "id": "variation-26",
+    "name": "Kit de chaveiros — verde sálvia",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: verde sálvia. embalagem fechada com tampa transparente. Personalização: Marina & Rafael. Frase: Juntos, todos os dias.",
+    "photos": [
+      "images/variacoes/variation-26.webp"
+    ]
+  },
+  {
+    "id": "variation-27",
+    "name": "Kit de quadros para consultório — rosa antigo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. quadros completos vistos de frente. Frase: Acolher é cuidar.",
+    "photos": [
+      "images/variacoes/variation-27.webp"
+    ]
+  },
+  {
+    "id": "variation-28",
+    "name": "Kit de quadros para consultório — azul petróleo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. quadros completos vistos de frente. Frase: Cuidado que vem do coração.",
+    "photos": [
+      "images/variacoes/variation-28.webp"
+    ]
+  },
+  {
+    "id": "variation-29",
+    "name": "Kit de quadros decorativos — rosa antigo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: rosa antigo. quadros completos vistos de frente. Frase: Aqui floresce o amor.",
+    "photos": [
+      "images/variacoes/variation-29.webp"
+    ]
+  },
+  {
+    "id": "variation-30",
+    "name": "Kit de quadros decorativos — azul petróleo",
+    "category": "Kit",
+    "price": null,
+    "kind": "mockup",
+    "approvalStatus": "pending",
+    "desc": "Simulação gerada por IA. Cor: azul petróleo. quadros completos vistos de frente. Frase: Gratidão em cada detalhe.",
+    "photos": [
+      "images/variacoes/variation-30.webp"
+    ]
+  }
+]
